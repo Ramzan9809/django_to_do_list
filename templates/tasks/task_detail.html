@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h2 class="card-title mb-0">{{ task.title }}</h2>
+        </div>
+        <div class="card-body">
+            <p class="card-text fs-5">{{ task.desc }}</p>
+        </div>
+        <div class="card-footer text-muted d-flex justify-content-between">
+            <span>Категория: {{ task.category.name }}</span>
+        </div>
+    </div>
+    <a href="{% url 'task_list' %}" class="btn btn-outline-primary mt-3">← Вернуться к списку задач</a>
+</div>
+{% endblock %}
